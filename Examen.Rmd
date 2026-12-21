@@ -44,3 +44,14 @@ analiticas <- read_delim(
 colSums(is.na(analiticas))
 
 ```
+Solo hay 2 NA en la variable hemoglobina
+
+```{r}
+join_left  <- left_join(pacientes, analiticas, by = c("id_paciente" = "paciente_id"))
+join_inner <- inner_join(pacientes, analiticas, by = c("id_paciente" = "paciente_id"))
+
+join_left
+join_inner
+
+```
+Cuando hacemos el join left obtenemos 77 lineas mientras que cuando hacemos el inner left obtenemos 74. 
