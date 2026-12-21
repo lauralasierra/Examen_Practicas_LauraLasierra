@@ -23,7 +23,7 @@ pacientes
 
 ```  
 
-Hay un total de 40 pacientes.  
+2.1 Hay un total de 40 pacientes.  
 
 ```{r}
 
@@ -44,7 +44,7 @@ analiticas <- read_delim(
 colSums(is.na(analiticas))
 
 ```
-Solo hay 2 NA en la variable hemoglobina
+2.2. Solo hay 2 NA en la variable hemoglobina
 
 ```{r}
 join_left  <- left_join(pacientes, analiticas, by = c("id_paciente" = "paciente_id"))
@@ -54,4 +54,10 @@ join_left
 join_inner
 
 ```
-Cuando hacemos el join left obtenemos 77 lineas mientras que cuando hacemos el inner left obtenemos 74. 
+3.1. Cuando hacemos el join left obtenemos 77 lineas mientras que cuando hacemos el inner left obtenemos 74. 
+
+3.2. Los resultados tienen diferente numero de filas porque cuando hacemos un inner join lo que obtenemos son todas las filas que coinciden, sin embargo cuando hacemos un left join obtenemos todas las filas de la tabla de la izquierda y únicamente las que coinciden en la tabla derecha, por eso hay más filas cuando hacemos left join (todas las de la izquieda + coincidencias de la derecha).
+
+El número de filas es mayor que el número de pacietes porque cada paciente realiza 2 visitas al medico, que se guardan con dos ID distintos, lo que genera un mayor número de filas. 
+
+Si, al utilizar la tabla pacientes como la de la izquieda, los pacientes de analiticas (tabla derecha) que no coincidan con los de pacientes no aparecen en la tabla. 
