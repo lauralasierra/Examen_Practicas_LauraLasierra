@@ -23,4 +23,24 @@ pacientes
 
 ```  
 
-Hay un total de 40 pacientes. 
+Hay un total de 40 pacientes.  
+
+```{r}
+
+analiticas <- read_delim(
+  "INPUT/DATA/analiticas.csv",
+  delim = ";",
+  na = c("", "NA", "ND"),
+  col_types = cols(
+    paciente_id = col_character(),
+    visita = col_integer(),
+    glucosa = col_double(),
+    colesterol = col_double(),
+    hemoglobina = col_double()
+  ),
+  trim_ws = TRUE
+)
+
+colSums(is.na(analiticas))
+
+```
