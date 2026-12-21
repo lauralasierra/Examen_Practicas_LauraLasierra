@@ -3,6 +3,8 @@ title: "Examen"
 author: "Laura Lasierra Gastón"
 output: html_document
 ---
+[Enlace al repositorio GitHub:](https://github.com/lauralasierra/Examen_Practicas_LauraLasierra.git)
+
 ```{r}
 library(tidyverse)
 library(jsonlite)
@@ -11,7 +13,7 @@ library(tidyjson)
 ruta_json <- "INPUT/DATA/pacientes.json"
 
 
-pacientes <- fromJSON(json_txt, flatten = TRUE) %>%
+pacientes <- fromJSON(ruta_json, flatten = TRUE) %>%
   as_tibble() %>%
   mutate(
     sexo = factor(sexo),
@@ -70,15 +72,16 @@ gcolesterol <-ggplot(join_inner, aes(x = sexo, y = colesterol, fill = ingreso.se
   theme_bw() 
 
 
+
 gglucosa <-ggplot(join_inner, aes(x = sexo, y = glucosa, fill = ingreso.servicio)) +
   geom_boxplot(na.rm = TRUE) +
   labs(x = "Sexo", y = "Glucosa", fill = "Servicio de ingreso") +
-  theme_bw()
+  theme_bw() 
 
 ghemoglobina <- ggplot(join_inner, aes(x = sexo, y = hemoglobina, fill = ingreso.servicio)) +
   geom_boxplot(na.rm = TRUE) +
   labs (x = "Sexo", y = "Hemoglobina", fill = "Servicio de ingreso") +
-  theme_bw()
+  theme_bw() 
 
 
 gcolesterol
