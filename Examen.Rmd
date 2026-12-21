@@ -1,0 +1,26 @@
+---
+title: "Examen"
+author: "Laura Lasierra Gastón"
+output: html_document
+---
+```{r}
+library(tidyverse)
+library(jsonlite)
+library(tidyjson)
+
+ruta_json <- "INPUT/DATA/pacientes.json"
+
+
+pacientes <- fromJSON(json_txt, flatten = TRUE) %>%
+  as_tibble() %>%
+  mutate(
+    sexo = factor(sexo),
+    fumador = as.logical(fumador),
+    ingreso.servicio = factor(ingreso.servicio)
+  )
+
+pacientes
+
+```  
+
+Hay un total de 40 pacientes. 
