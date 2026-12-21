@@ -61,3 +61,27 @@ join_inner
 El número de filas es mayor que el número de pacietes porque cada paciente realiza 2 visitas al medico, que se guardan con dos ID distintos, lo que genera un mayor número de filas. 
 
 Si, al utilizar la tabla pacientes como la de la izquieda, los pacientes de analiticas (tabla derecha) que no coincidan con los de pacientes no aparecen en la tabla. 
+
+```{r}
+
+gcolesterol <-ggplot(join_inner, aes(x = sexo, y = colesterol, fill = ingreso.servicio)) +
+  geom_boxplot(na.rm = TRUE) +
+  labs(x = "Sexo", y = "Colesterol", fill = "Servicio de ingreso") +
+  theme_bw() 
+
+
+gglucosa <-ggplot(join_inner, aes(x = sexo, y = glucosa, fill = ingreso.servicio)) +
+  geom_boxplot(na.rm = TRUE) +
+  labs(x = "Sexo", y = "Glucosa", fill = "Servicio de ingreso") +
+  theme_bw()
+
+ghemoglobina <- ggplot(join_inner, aes(x = sexo, y = hemoglobina, fill = ingreso.servicio)) +
+  geom_boxplot(na.rm = TRUE) +
+  labs (x = "Sexo", y = "Hemoglobina", fill = "Servicio de ingreso") +
+  theme_bw()
+
+
+gcolesterol
+gglucosa
+ghemoglobina
+``` 
